@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright © 2017-2026 Petr Panteleyev -->
-<!-- SPDX-License-Identifier: BSD-2-Clause -->
+<!-- Copyright (c) Petr Panteleyev -->
+<!-- SPDX-License-Identifier: MIT -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -12,36 +12,42 @@
     <name>Stamps</name>
 
     <properties>
-        <revision>26.10.1</revision>
+        <revision>26.12.1</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>27</maven.compiler.release>
         <maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ss'Z'</maven.build.timestamp.format>
         <timestamp>${maven.build.timestamp}</timestamp>
         <!-- Plugins -->
-        <mavenResourcePluginVersion>3.4.0</mavenResourcePluginVersion>
-        <mavenCompilerPluginVersion>3.16.0</mavenCompilerPluginVersion>
-        <mavenJarPluginVersion>3.5.0</mavenJarPluginVersion>
-        <mavenSurefirePluginVersion>3.5.4</mavenSurefirePluginVersion>
-        <mavenDependencyPluginVersion>3.9.0</mavenDependencyPluginVersion>
-        <mavenExecPluginVersion>3.6.2</mavenExecPluginVersion>
-        <jpackageMavenPluginVersion>1.8.0</jpackageMavenPluginVersion>
-        <mavenCleanPluginVersion>3.5.0</mavenCleanPluginVersion>
-        <flattenMavenPluginVersion>1.6.0</flattenMavenPluginVersion>
-        <openapiGeneratorMavenPluginVersion>7.23.0</openapiGeneratorMavenPluginVersion>
+        <dep.plugin.build-helper.version>3.6.1</dep.plugin.build-helper.version>
+        <dep.plugin.clean.version>3.5.0</dep.plugin.clean.version>
+        <dep.plugin.compiler.version>3.16.0</dep.plugin.compiler.version>
+        <dep.plugin.dependency.version>3.9.0</dep.plugin.dependency.version>
+        <dep.plugin.exec.version>3.6.2</dep.plugin.exec.version>
+        <dep.plugin.flatten.version>1.6.0</dep.plugin.flatten.version>
+        <dep.plugin.jacoco.version>0.8.15</dep.plugin.jacoco.version>
+        <dep.plugin.jar.version>3.5.0</dep.plugin.jar.version>
+        <dep.plugin.jpackage.version>1.8.0</dep.plugin.jpackage.version>
+        <dep.plugin.openapi-generator.version>7.25.0</dep.plugin.openapi-generator.version>
+        <dep.plugin.resources.version>3.4.0</dep.plugin.resources.version>
+        <dep.plugin.surefire.version>3.6.1</dep.plugin.surefire.version>
+        <dep.plugin.failsafe.version>3.6.1</dep.plugin.failsafe.version>
         <!-- Dependencies -->
-        <javaFxVersion>27</javaFxVersion>
-        <javaFxHelpersVersion>2.5.2</javaFxHelpersVersion>
-        <javaFreeDesktopVersion>0.5.1</javaFreeDesktopVersion>
-        <javaCommonsVersion>1.8.0</javaCommonsVersion>
-        <javaFunctionalVersion>1.2.0</javaFunctionalVersion>
-        <controlsFxVersion>11.2.2</controlsFxVersion>
-        <commonsIoVersion>2.22.0</commonsIoVersion>
-        <commonsCsvVersion>1.14.1</commonsCsvVersion>
-        <jacksonVersion>2.22.0</jacksonVersion>
-        <jUnitVersion>6.1.3</jUnitVersion>
-        <assertJVersion>3.27.7</assertJVersion>
-        <jSpecifyVersion>1.0.0</jSpecifyVersion>
-        <jakartaAnnotationVersion>3.0.0</jakartaAnnotationVersion>
+        <dep.assertj.version>3.27.7</dep.assertj.version>
+        <dep.controls-fx.version>11.2.2</dep.controls-fx.version>
+        <dep.jackson.version>2.23.0</dep.jackson.version>
+        <dep.jakarta-annotation.version>3.0.0</dep.jakarta-annotation.version>
+        <dep.java-commons.version>1.8.0</dep.java-commons.version>
+        <dep.java-freedesktop.version>1.0.0</dep.java-freedesktop.version>
+        <dep.java-functional.version>1.2.0</dep.java-functional.version>
+        <dep.javafx.version>27.0.1</dep.javafx.version>
+        <dep.javafx-helpers.version>2.5.2</dep.javafx-helpers.version>
+        <dep.jspecify.version>1.0.0</dep.jspecify.version>
+        <dep.junit.version>6.1.3</dep.junit.version>
+        <dep.postgres.version>42.7.14</dep.postgres.version>
+        <dep.rest-assured.version>5.4.0</dep.rest-assured.version>
+        <dep.spring.boot.version>4.1.3</dep.spring.boot.version>
+        <dep.spring-docs.version>2.8.8</dep.spring-docs.version>
+        <dep.testcontainers.version>2.0.5</dep.testcontainers.version>
     </properties>
 
     <modules>
@@ -52,10 +58,40 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Imports -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${dep.junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${dep.jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${dep.spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>${dep.testcontainers.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- -->
             <dependency>
                 <groupId>org.panteleyev</groupId>
                 <artifactId>java-fx-helpers</artifactId>
-                <version>${javaFxHelpersVersion}</version>
+                <version>${dep.javafx-helpers.version}</version>
                 <exclusions>
                     <exclusion>
                         <groupId>org.openjfx</groupId>
@@ -65,18 +101,18 @@
             </dependency>
             <dependency>
                 <groupId>org.panteleyev</groupId>
-                <artifactId>freedesktop</artifactId>
-                <version>${javaFreeDesktopVersion}</version>
+                <artifactId>org-panteleyev-freedesktop</artifactId>
+                <version>${dep.java-freedesktop.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.panteleyev</groupId>
                 <artifactId>commons</artifactId>
-                <version>${javaCommonsVersion}</version>
+                <version>${dep.java-commons.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.controlsfx</groupId>
                 <artifactId>controlsfx</artifactId>
-                <version>${controlsFxVersion}</version>
+                <version>${dep.controls-fx.version}</version>
                 <exclusions>
                     <exclusion>
                         <groupId>org.openjfx</groupId>
@@ -88,73 +124,61 @@
             <dependency>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-base</artifactId>
-                <version>${javaFxVersion}</version>
+                <version>${dep.javafx.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-controls</artifactId>
-                <version>${javaFxVersion}</version>
+                <version>${dep.javafx.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-media</artifactId>
-                <version>${javaFxVersion}</version>
+                <version>${dep.javafx.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-graphics</artifactId>
-                <version>${javaFxVersion}</version>
+                <version>${dep.javafx.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-swing</artifactId>
-                <version>${javaFxVersion}</version>
+                <version>${dep.javafx.version}</version>
             </dependency>
             <!-- JavaFX End -->
-            <!-- Jackson -->
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jacksonVersion}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jacksonVersion}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jdk8</artifactId>
-                <version>${jacksonVersion}</version>
-            </dependency>
             <!-- Misc -->
             <dependency>
                 <groupId>org.jspecify</groupId>
                 <artifactId>jspecify</artifactId>
-                <version>${jSpecifyVersion}</version>
+                <version>${dep.jspecify.version}</version>
             </dependency>
             <dependency>
                 <groupId>jakarta.annotation</groupId>
                 <artifactId>jakarta.annotation-api</artifactId>
-                <version>${jakartaAnnotationVersion}</version>
+                <version>${dep.jakarta-annotation.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.panteleyev</groupId>
                 <artifactId>org-panteleyev-functional</artifactId>
-                <version>${javaFunctionalVersion}</version>
+                <version>${dep.java-functional.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${dep.spring-docs.version}</version>
             </dependency>
             <!-- Test -->
             <dependency>
-                <groupId>org.junit.jupiter</groupId>
-                <artifactId>junit-jupiter</artifactId>
-                <version>${jUnitVersion}</version>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>${dep.assertj.version}</version>
                 <scope>test</scope>
             </dependency>
             <dependency>
-                <groupId>org.assertj</groupId>
-                <artifactId>assertj-core</artifactId>
-                <version>${assertJVersion}</version>
-                <scope>test</scope>
+                <groupId>io.rest-assured</groupId>
+                <artifactId>rest-assured-common</artifactId>
+                <version>${dep.rest-assured.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -165,49 +189,65 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-resources-plugin</artifactId>
-                    <version>${mavenResourcePluginVersion}</version>
+                    <version>${dep.plugin.resources.version}</version>
                     <configuration>
                         <propertiesEncoding>${project.build.sourceEncoding}</propertiesEncoding>
                     </configuration>
                 </plugin>
                 <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-clean-plugin</artifactId>
-                    <version>${mavenCleanPluginVersion}</version>
+                    <version>${dep.plugin.clean.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>${mavenCompilerPluginVersion}</version>
+                    <version>${dep.plugin.compiler.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
-                    <version>${mavenJarPluginVersion}</version>
+                    <version>${dep.plugin.jar.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-dependency-plugin</artifactId>
-                    <version>${mavenDependencyPluginVersion}</version>
+                    <version>${dep.plugin.dependency.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>${mavenSurefirePluginVersion}</version>
+                    <version>${dep.plugin.surefire.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${dep.plugin.failsafe.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.panteleyev</groupId>
                     <artifactId>jpackage-maven-plugin</artifactId>
-                    <version>${jpackageMavenPluginVersion}</version>
+                    <version>${dep.plugin.jpackage.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>exec-maven-plugin</artifactId>
-                    <version>${mavenExecPluginVersion}</version>
+                    <version>${dep.plugin.exec.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.openapitools</groupId>
                     <artifactId>openapi-generator-maven-plugin</artifactId>
-                    <version>${openapiGeneratorMavenPluginVersion}</version>
+                    <version>${dep.plugin.openapi-generator.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>build-helper-maven-plugin</artifactId>
+                    <version>${dep.plugin.build-helper.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${dep.plugin.jacoco.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -215,7 +255,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
-                <version>${flattenMavenPluginVersion}</version>
+                <version>${dep.plugin.flatten.version}</version>
                 <configuration>
                     <updatePomFile>true</updatePomFile>
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>

@@ -1,5 +1,5 @@
-// Copyright © 2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.stamps.backend.service;
 
 import org.panteleyev.stamps.backend.converter.CouplingConverter;

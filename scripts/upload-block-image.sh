@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Copyright (c) Petr Panteleyev
+# SPDX-License-Identifier: MIT
 BASE_URL="http://localhost:1710/stamps/api/v1/images"
 
 if [ $# -ne 3 ]; then

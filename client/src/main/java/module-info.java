@@ -1,5 +1,5 @@
-// Copyright © 2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 module stamps.client {
     exports org.panteleyev.stamps.dto;
     exports org.panteleyev.stamps.client;

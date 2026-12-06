@@ -1,5 +1,9 @@
 # Каталог коллекции марок
 
+[![License](badges/license-mit.svg)](LICENSE)
+![Java](badges/java-27.svg)
+![JavaFX](badges/javafx-27.svg)
+
 Подробности см. на [сайте проекта](https://www.panteleyev.ru/projects/stamps-collection/).
 
 ## Сборка

@@ -1,3 +1,5 @@
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 module stamps.desktop {
     exports org.panteleyev.stamps.desktop;
     exports org.panteleyev.stamps.desktop.model;

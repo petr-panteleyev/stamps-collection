@@ -1,7 +1,7 @@
 #!/bin/sh
 
-# Copyright © 2026 Petr Panteleyev
-# SPDX-License-Identifier: BSD-2-Clause
+# Copyright (c) Petr Panteleyev
+# SPDX-License-Identifier: MIT
 if [ -z "$1" ]
 then
   echo "Usage: install.sh <install dir>"

@@ -1,59 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright © 2026 Petr Panteleyev -->
-<!-- SPDX-License-Identifier: BSD-2-Clause -->
+<!-- Copyright (c) Petr Panteleyev -->
+<!-- SPDX-License-Identifier: MIT -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
-        <relativePath/>
+        <groupId>org.panteleyev.stamps</groupId>
+        <artifactId>stamps-parent</artifactId>
+        <version>${revision}</version>
     </parent>
 
-    <groupId>org.panteleyev.stamps</groupId>
     <artifactId>stamps-backend</artifactId>
-    <version>${revision}</version>
     <name>Backend</name>
-
-    <properties>
-        <revision>26.10.1</revision>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>27</java.version>
-        <maven.compiler.release>27</maven.compiler.release>
-        <!-- Plugins -->
-        <buildHelperMavenPluginVersion>3.6.1</buildHelperMavenPluginVersion>
-        <mavenResourcePluginVersion>3.4.0</mavenResourcePluginVersion>
-        <mavenCompilerPluginVersion>3.16.0</mavenCompilerPluginVersion>
-        <mavenJarPluginVersion>3.5.0</mavenJarPluginVersion>
-        <mavenSurefirePluginVersion>3.5.4</mavenSurefirePluginVersion>
-        <mavenFailSafePluginVersion>3.6.0-M1</mavenFailSafePluginVersion>
-        <jpackageMavenPluginVersion>1.8.0</jpackageMavenPluginVersion>
-        <openapiGeneratorMavenPluginVersion>7.25.0</openapiGeneratorMavenPluginVersion>
-        <!-- Dependencies -->
-        <postgresVersion>42.7.12</postgresVersion>
-        <springDocsVersion>2.8.8</springDocsVersion>
-        <restAssuredVersion>5.4.0</restAssuredVersion>
-        <hamcrestVersion>2.2</hamcrestVersion>
-        <testContainersVersion>2.0.5</testContainersVersion>
-    </properties>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.testcontainers</groupId>
-                <artifactId>testcontainers-bom</artifactId>
-                <version>${testContainersVersion}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.rest-assured</groupId>
-                <artifactId>rest-assured-common</artifactId>
-                <version>${restAssuredVersion}</version>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -95,7 +53,6 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>${springDocsVersion}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -115,13 +72,13 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
-            <version>${restAssuredVersion}</version>
+            <version>${dep.rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>xml-path</artifactId>
-            <version>${restAssuredVersion}</version>
+            <version>${dep.rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -137,11 +94,16 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.openapitools</groupId>
                 <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>${openapiGeneratorMavenPluginVersion}</version>
                 <executions>
                     <execution>
                         <goals>
@@ -189,7 +151,6 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
-                <version>${buildHelperMavenPluginVersion}</version>
                 <executions>
                     <execution>
                         <id>add-integration-test-source</id>
@@ -222,30 +183,22 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>${mavenResourcePluginVersion}</version>
-                <configuration>
-                    <propertiesEncoding>${project.build.sourceEncoding}</propertiesEncoding>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>${mavenCompilerPluginVersion}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>${mavenJarPluginVersion}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>${mavenSurefirePluginVersion}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
-                <version>${mavenFailSafePluginVersion}</version>
                 <executions>
                     <execution>
                         <goals>
@@ -258,7 +211,6 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.15</version>
                 <executions>
                     <execution>
                         <goals>
@@ -291,7 +243,6 @@
             <plugin>
                 <groupId>org.panteleyev</groupId>
                 <artifactId>jpackage-maven-plugin</artifactId>
-                <version>${jpackageMavenPluginVersion}</version>
                 <configuration>
                     <type>APP_IMAGE</type>
                     <name>Stamps Backend</name>

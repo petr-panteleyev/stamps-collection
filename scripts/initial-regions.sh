@@ -1,5 +1,7 @@
 #!/bin/sh
 
+# Copyright (c) Petr Panteleyev
+# SPDX-License-Identifier: MIT
 BASE_URL="http://localhost:1705/stamps/api/v1/regions"
 
 curl -X 'POST' \

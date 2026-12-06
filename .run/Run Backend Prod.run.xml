@@ -1,3 +1,5 @@
+<!-- Copyright (c) Petr Panteleyev -->
+<!-- SPDX-License-Identifier: MIT -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Run Backend Prod" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="org.panteleyev.stamps.backend.StampsApplication" />
